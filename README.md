@@ -3,4 +3,4 @@
 
 Preview:
 
-<img width="1024" height="768" alt="Windows 8 x x64-2026-03-20-15-54-41" src="https://github.com/user-attachments/assets/234bc32a-e13b-40c0-af10-9acd12b0216a" />
+<img width="1024" height="768" alt="Windows 8 x x64-2026-03-20-16-57-53" src="https://github.com/user-attachments/assets/b420698a-4a11-4289-9883-c48f8b3a85da" />
