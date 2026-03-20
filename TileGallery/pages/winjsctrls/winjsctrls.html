@@ -1,0 +1,144 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta charset="utf-8" />
+    <title>winjsctrls</title>
+	<!-- WinJS 引用 -->
+	<link href="//Microsoft.WinJS.2.0/css/ui-dark.css" rel="stylesheet" />
+	<script src="//Microsoft.WinJS.2.0/js/base.js"></script>
+	<script src="//Microsoft.WinJS.2.0/js/ui.js"></script>
+    <link href="winjsctrls.css" rel="stylesheet" />
+    <script src="winjsctrls.js"></script>
+</head>
+<body>
+    <div class="winjsctrls fragment">
+        <header class="page-header" aria-label="Header content" role="banner">
+            <button class="back-button" data-win-control="WinJS.UI.BackButton"></button>
+            <h1 class="titlearea win-type-ellipsis">
+                <span class="pagetitle">欢迎使用 winjsctrls</span>
+            </h1>
+        </header>
+		<section class="page-section" aria-label="Main content" role="main">
+			<div id="itemTemplate"
+				 data-win-control="WinJS.Binding.Template">
+				<div style="padding:10px">
+					<span data-win-bind="innerText:title"></span>
+				</div>
+			</div>
+			<h2>AppBar</h2>
+			<div id="sampleAppBar"
+				 data-win-control="WinJS.UI.AppBar"
+				 data-win-options="{placement:'bottom'}">
+				<button data-win-control="WinJS.UI.AppBarCommand"
+						data-win-options="{label:'Add', icon:'add', section:'primary'}"></button>
+			</div>
+
+			<h2>AutoSuggestBox</h2>
+			<div data-win-control="WinJS.UI.AutoSuggestBox"></div>
+
+			<h2>BackButton</h2>
+			<button data-win-control="WinJS.UI.BackButton"></button>
+
+			<h2>DatePicker / TimePicker</h2>
+			<div data-win-control="WinJS.UI.DatePicker"></div>
+			<div data-win-control="WinJS.UI.TimePicker"></div>
+
+			<h2>ToggleSwitch</h2>
+			<div data-win-control="WinJS.UI.ToggleSwitch"
+				 data-win-options="{title:'开关示例'}">
+			</div>
+
+			<h2>Rating</h2>
+			<div data-win-control="WinJS.UI.Rating"></div>
+
+			<h2>Tooltip</h2>
+			<button id="tooltipBtn">悬停我</button>
+			<div data-win-control="WinJS.UI.Tooltip"
+				 data-win-options="{innerHTML:'这是提示信息'}"
+				 data-win-for="tooltipBtn">
+			</div>
+
+			<h2>Flyout</h2>
+			<button id="flyBtn">打开 Flyout</button>
+			<div id="myFlyout" data-win-control="WinJS.UI.Flyout">
+				Flyout 内容
+			</div>
+
+			<h2>Menu</h2>
+			<button id="menuBtn">打开 Menu</button>
+			<div id="myMenu" data-win-control="WinJS.UI.Menu">
+				<button data-win-control="WinJS.UI.MenuCommand"
+						data-win-options="{label:'菜单项1'}"></button>
+			</div>
+
+			<h2>ListView (GridLayout)</h2>
+			<div id="listView"
+				 style="height:200px"
+				 data-win-control="WinJS.UI.ListView">
+			</div>
+
+			<h2>FlipView</h2>
+			<div id="flipView"
+				 style="height:200px"
+				 data-win-control="WinJS.UI.FlipView">
+			</div>
+
+			<h2>Repeater</h2>
+			<div id="repeater"
+				 data-win-control="WinJS.UI.Repeater">
+			</div>
+
+			<h2>Pivot</h2>
+			<div data-win-control="WinJS.UI.Pivot">
+				<div data-win-control="WinJS.UI.PivotItem" data-win-options="{header:'页1'}">
+					内容1
+				</div>
+				<div data-win-control="WinJS.UI.PivotItem" data-win-options="{header:'页2'}">
+					内容2
+				</div>
+			</div>
+
+			<h2>Hub</h2>
+			<div data-win-control="WinJS.UI.Hub" style="height:200px">
+				<div data-win-control="WinJS.UI.HubSection" data-win-options="{header:'Section1'}">
+					内容 A
+				</div>
+				<div data-win-control="WinJS.UI.HubSection" data-win-options="{header:'Section2'}">
+					内容 B
+				</div>
+			</div>
+
+			<h2>SplitView</h2>
+			<div id="splitView"
+				 data-win-control="WinJS.UI.SplitView"
+				 style="height:200px">
+				<div class="win-splitview-pane">
+					Pane 内容
+				</div>
+				<div class="win-splitview-content">
+					主内容区域
+				</div>
+			</div>
+
+			<h2>NavBar</h2>
+			<div data-win-control="WinJS.UI.NavBar">
+				<div data-win-control="WinJS.UI.NavBarContainer">
+					<div data-win-control="WinJS.UI.NavBarCommand"
+						 data-win-options="{label:'首页'}">
+					</div>
+				</div>
+			</div>
+
+			<h2>ContentDialog</h2>
+			<button id="dialogBtn">打开对话框</button>
+			<div id="contentDialog"
+				 data-win-control="WinJS.UI.ContentDialog"
+				 data-win-options="{title:'标题', primaryCommandText:'确定'}">
+				这是 ContentDialog
+			</div>
+
+		</section>
+    </div>
+</body>
+</html>

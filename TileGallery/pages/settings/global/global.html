@@ -1,0 +1,36 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8" />
+	<title></title>
+	<link href="//Microsoft.WinJS.2.0/css/ui-dark.css" rel="stylesheet" />
+	<script src="//Microsoft.WinJS.2.0/js/base.js"></script>
+	<script src="//Microsoft.WinJS.2.0/js/ui.js"></script>
+	<link href="global.css" rel="stylesheet" />
+	<script src="global.js"></script>
+</head>
+<body class="settingspage">
+	<div id="detail-project"
+		 data-win-control="WinJS.UI.SettingsFlyout"
+		 data-win-options="{settingsCommandId:'global', width:'narrow' }"
+		 class="win-settingsflyout">
+		<div class="win-header win-ui-dark" style="background-color: darkseagreen;">
+			<button class="win-backbutton back-button" type="button" onclick="WinJS.UI.SettingsFlyout.show();"></button>
+			<div class="win-label" data-win-res="{textContent: '/resources/Settings.Global.Title'}"></div>
+		</div>
+		<div class="win-content" style="overflow-x: hidden; overflow-y: auto;">
+			<div class="win-settings-section" style="box-sizing: border-box;">
+				<p  data-win-res="{textContent: '/resources/Settings.Global.Description'}"></p>
+				<br />
+				<label for="global-previewimage" class="win-type-large" data-win-res="{textContent: '/resources/Settings.Item.PreviewImage'}"></label>
+				<p style="margin: 0;" data-win-res="{textContent: '/resources/Settings.Item.PreviewImage.Description'}"></p>
+				<div id="global-previewimage" data-win-control="WinJS.UI.ToggleSwitch" style="margin-top: 0; padding-top: 0;"></div>
+				<hr />
+				<label for="global-centerdisp" class="win-type-large" data-win-res="{textContent: '/resources/Settings.Item.CenterDisplay'}"></label>
+				<p style="margin: 0;" data-win-res="{textContent: '/resources/Settings.Item.CenterDisplay.Description'}"></p>
+				<div id="global-centerdisp" data-win-control="WinJS.UI.ToggleSwitch" style="margin-top: 0; padding-top: 0;"></div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

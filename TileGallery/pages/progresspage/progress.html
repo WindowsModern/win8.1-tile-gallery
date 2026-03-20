@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta charset="utf-8" />
+	<title>progress</title>
+	<link href="/css/default.css" rel="stylesheet" />
+	<link href="progress.css" rel="stylesheet" />
+	<script src="/js/handler.js"></script>
+	<script src="/js/data.js"></script>
+	<script src="/js/project.js"></script>
+	<script src="/js/imageutils.js"></script>
+	<script src="/js/promise.js"></script>
+	<link href="/css/contentdlg.css" rel="stylesheet" />
+	<script src="/js/contentdlg.js"></script>
+	<script src="/js/color.js"></script>
+	<script src="/js/occupy.js"></script>
+	<script src="/js/livetile.js"></script>
+	<script src="progress.js"></script>
+</head>
+<body>
+	<div class="progress pagebackground">
+		<div class="background">
+			<div class="container">
+				<iframe id="displayimages" class="tilesshow"></iframe>
+			</div>
+			<div class="glass"></div>
+		</div>
+	</div>
+	<div class="progress fragment page">
+
+		<header class="page-header" aria-label="Header content" role="banner">
+			<button class="back-button win-backbutton win-navigation-backbutton" style="visibility: hidden;"></button>
+			<h1 class="titlearea win-type-ellipsis">
+				<span class="pagetitle" data-win-res="{textContent: '/resources/Progress.Page.Processing.Title'}"></span>
+			</h1>
+		</header>
+		<section class="page-section" aria-label="Main content" role="main">
+			<div id="toppart">
+				<div class="ringbox"><div class="leftpart"><progress class="win-ring"></progress></div><div class="rightpart"><span class="statustext" data-win-res="{textContent: '/resources/Progress.Status.Processing'}"></span></div></div>
+			</div>
+			<div id="flexpart">
+				<p><strong data-win-res="{textContent: '/resources/Progress.Message.Status'}"></strong></p>
+				<p id="detailmsg"></p>
+			</div>
+			<div id="bottompart">
+				<div id="progress-part">
+					<div class="progressbox" id="current-progress">
+						<div class="toppart">
+							<div class="leftpart"><span data-win-res="{textContent: '/resources/Progress.Progress.Current.Title'}"></span></div>
+							<div class="centerpart"><span></span></div>
+							<div class="rightpart"><span>0%</span></div>
+						</div>
+						<div class="bottompart">
+							<progress></progress>
+						</div>
+					</div>
+					<div class="progressbox" id="total-progress">
+						<div class="toppart">
+							<div class="leftpart"><span data-win-res="{textContent: '/resources/Progress.Progress.Total.Title'}"></span></div>
+							<div class="centerpart"><span></span></div>
+							<div class="rightpart"><span>0%</span></div>
+						</div>
+						<div class="bottompart">
+							<progress></progress>
+						</div>
+					</div>
+				</div>
+				<div id="controls-part">
+					<button id="btn-continue" style="display: none;">继续</button>
+					<button id="btn-pause" style="display: none;">暂停</button>
+					<button id="btn-cancel" style="display: none;">取消</button>
+					<button id="btn-backhome" data-win-res="{textContent: '/resources/Progress.Item.Home'}"></button>
+				</div>
+			</div>
+		</section>
+	</div>
+	<div class="win-contentdialog-dialog-template" id="progress-setprojectinfo">
+		<p data-win-res="{textContent: '/resources/Progress.Replenish.ProjectInfo'}"></p>
+		<dl>
+			<dt data-win-res="{textContent: '/resources/Progress.Item.Name'}"></dt>
+			<dd><input type="text" class="name" maxlength="30"/></dd>
+			<dt data-win-res="{textContent: '/resources/Progress.Item.Description'}"></dt>
+			<dd><textarea class="description" style="width: 276px; height: 100px" maxlength="200"></textarea></dd>
+		</dl>
+	</div>
+</body>
+</html>

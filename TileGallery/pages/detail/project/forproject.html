@@ -1,0 +1,135 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8" />
+	<title></title>
+	<link href="//Microsoft.WinJS.2.0/css/ui-dark.css" rel="stylesheet" />
+	<script src="//Microsoft.WinJS.2.0/js/base.js"></script>
+	<script src="//Microsoft.WinJS.2.0/js/ui.js"></script>
+	<link href="forproject.css" rel="stylesheet" />
+	<link href="/css/default.css" rel="stylesheet" />
+	<script src="/js/data.js"></script>
+	<script src="/js/handler.js"></script>
+	<script src="/js/color.js"></script>
+	<script src="/js/project.js"></script>
+	<script src="/js/promise.js"></script>
+	<script src="/js/occupy.js"></script>
+	<script src="/js/livetile.js"></script>
+	<link href="/pages/detail/detail.css" rel="stylesheet" />
+	<script src="/pages/detail/detail.js"></script>
+	<script src="forproject.js"></script>
+</head>
+<body class="detailpage projectpage">
+	<div id="detail-project"
+		 data-win-control="WinJS.UI.SettingsFlyout"
+		 data-win-options="{settingsCommandId:'detail', width:'wide', lightDismiss: false}"
+		 class="win-settingsflyout">
+		<div class="win-header win-ui-dark" style="background-color: darkseagreen;">
+			<button class="win-backbutton back-button" type="button" onclick="DetailPageRegister.hide();"></button>
+			<div class="win-label" data-win-res="{textContent: '/resources/Manager.Detail.Project.Title'}"></div>
+		</div>
+		<div class="win-content" style="overflow-x: hidden; overflow-y: auto;">
+			<div class="win-settings-section" style="box-sizing: border-box;">
+				<p id="detail-showisprocessing" style="display: none;" data-win-res="{textContent: '/resources/Manager.Detail.Project.IsProcessing'}"></p>
+				<dl class="kv" id="detail-projectinfo">
+					<div class="row">
+						<dt data-win-res="{textContent: '/resources/Manager.Detail.Item.Name'}"></dt>
+						<dd>
+							<span id="detail-name" class="display"></span>
+							<input type="text" class="edit" maxlength="30" name="name"/>
+						</dd>
+					</div>
+					<div class="row">
+						<dt data-win-res="{textContent: '/resources/Manager.Detail.Item.Description'}"></dt>
+						<dd>
+							<span id="detail-desc" class="display"></span>
+							<textarea class="edit" maxlength="200" name="description"></textarea>
+						</dd>
+					</div>
+					<div class="row">
+						<dt data-win-res="{textContent: '/resources/Manager.Detail.Item.ID'}"></dt>
+						<dd>
+							<span id="detail-id" class="display edit"></span>
+						</dd>
+					</div>
+					<div class="row">
+						<dt data-win-res="{textContent: '/resources/Manager.Detail.Item.Type'}"></dt>
+						<dd>
+							<span id="detail-type" class="display edit"></span>
+						</dd>
+					</div>
+					<div class="row">
+						<dt data-win-res="{textContent: '/resources/Manager.Detail.Item.Interval'}"></dt>
+						<dd>
+							<span id="detail-delay" class="display"></span>
+							<select id="tileset-cycledelay" class="edit" name="cycleDelay">
+								<option value="15" data-win-res="{textContent: '/resources/TileSet.Item.CycleInterval.15min'}"></option>
+								<option value="30" data-win-res="{textContent: '/resources/TileSet.Item.CycleInterval.30min'}"></option>
+								<option value="45" data-win-res="{textContent: '/resources/TileSet.Item.CycleInterval.45min'}"></option>
+								<option value="60" data-win-res="{textContent: '/resources/TileSet.Item.CycleInterval.60min'}"></option>
+								<option value="90" data-win-res="{textContent: '/resources/TileSet.Item.CycleInterval.90min'}"></option>
+								<option value="120" data-win-res="{textContent: '/resources/TileSet.Item.CycleInterval.120min'}"></option>
+								<option value="240" data-win-res="{textContent: '/resources/TileSet.Item.CycleInterval.240min'}"></option>
+								<option value="360" data-win-res="{textContent: '/resources/TileSet.Item.CycleInterval.360min'}"></option>
+								<option value="720" data-win-res="{textContent: '/resources/TileSet.Item.CycleInterval.720min'}"></option>
+							</select>
+						</dd>
+					</div>
+					<div class="row">
+						<dt data-win-res="{textContent: '/resources/Manager.Detail.Item.TileBackColor'}"></dt>
+						<dd>
+							<span id="detail-backcolor" class="display"></span>
+							<input type="text" class="edit" name="backgroundColor" id="detail-edit-backgroundcolor" />
+						</dd>
+					</div>
+					<div class="row" id="detail-row-showdispname">
+						<dt data-win-res="{textContent: '/resources/TileSet.Item.ShowDisplayName'}"></dt>
+						<dd>
+							<div data-win-control="WinJS.UI.ToggleSwitch" style="padding: 0;" id="detail-showdispname"></div>
+						</dd>
+					</div>
+					<div class="row" id="detail-row-forecolor">
+						<dt data-win-res="{textContent: '/resources/TileSet.Item.ForegroundTextColor'}"></dt>
+						<dd>
+							<div data-win-control="WinJS.UI.ToggleSwitch" style="padding: 0;" id="detail-forecolor"></div>
+						</dd>
+					</div>
+					<div class="row" id="detail-row-showbadge">
+						<dt data-win-res="{textContent: '/resources/TileSet.Item.ShowBadge'}"></dt>
+						<dd>
+							<div data-win-control="WinJS.UI.ToggleSwitch" style="padding: 0;" id="detail-showbadge"></div>
+						</dd>
+					</div>
+				</dl>
+				<div style="display: flex; flex-direction: row; justify-content: flex-end;">
+					<button id="detail-editinfo" class="hidewhendisabled" data-win-res="{textContent: '/resources/Manager.Detail.Item.EditInfo'}"></button>
+					<button id="detail-saveinfo" class="hidewhendisabled" data-win-res="{textContent: '/resources/Manager.Detail.Item.Save'}"></button>
+					<button id="detail-cancelinfo" class="hidewhendisabled" data-win-res="{textContent: '/resources/Manager.Detail.Item.Cancel'}"></button>
+					<button id="detail-editproject" class="hidewhendisabled" data-win-res="{textContent: '/resources/Manager.Detail.Item.EditImages'}"></button>
+					<button id="detail-repintiles" class="hidewhendisabled" data-win-res="{textContent: '/resources/Manager.Detail.Item.RepinTiles'}"></button>
+					<button id="detail-delproject" class="hidewhendisabled" data-win-res="{textContent: '/resources/Manager.Detail.Item.DeleteProject'}"></button>
+				</div>
+				<h3 data-win-res="{textContent:'/resources/Manager.Detail.Item.Preview'}"></h3>
+				<div class="pageswitchbar" id="detail-previewchange">
+					<button class="back win-commandicon"></button>
+					<span class="showpage">0/0</span>
+					<button class="forward win-commandicon"></button>
+				</div>
+				<div id="preview-container">
+					<div style="pointer-events: none;">
+						<iframe loading="lazy" id="detail-preview"></iframe>
+					</div>
+				</div>
+				<div style="pointer-events: none; display: flex; flex-direction: column;align-content: center;justify-content: flex-start;align-items: center;">
+					<div style="overflow: auto; height: auto; margin-top: 8px;">
+						<iframe loading="lazy" id="detail-preview-wide"></iframe>
+					</div>
+					<div style="overflow: auto; height: auto; margin-top: 8px;">
+						<iframe loading="lazy" id="detail-preview-large"></iframe>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

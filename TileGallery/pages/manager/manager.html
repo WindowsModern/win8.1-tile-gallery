@@ -1,0 +1,71 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta charset="utf-8" />
+    <title>manager</title>
+	<!-- WinJS 引用 -->
+	<link href="//Microsoft.WinJS.2.0/css/ui-dark.css" rel="stylesheet" />
+	<script src="//Microsoft.WinJS.2.0/js/base.js"></script>
+	<script src="//Microsoft.WinJS.2.0/js/ui.js"></script>
+
+	<link href="/css/default.css" rel="stylesheet" />
+	<link href="/css/guideitem.css" rel="stylesheet" />
+	<script src="/js/data.js"></script>
+	<script src="/js/handler.js"></script>
+	<script src="/js/promise.js"></script>
+	<script src="/js/project.js"></script>
+	<script src="/js/color.js"></script>
+	<script src="/js/occupy.js"></script>
+	<link href="/css/contentdlg.css" rel="stylesheet" />
+	<script src="/js/contentdlg.js"></script>
+    <link href="manager.css" rel="stylesheet" />
+    <script src="manager.js"></script>
+</head>
+<body>
+    <div class="manager fragment">
+        <header class="page-header" aria-label="Header content" role="banner">
+            <button class="back-button" data-win-control="WinJS.UI.BackButton"></button>
+            <h1 class="titlearea win-type-ellipsis">
+                <span class="pagetitle" data-win-res="{textContent: '/resources/Manager.Page.Title'}"></span>
+            </h1>
+        </header>
+        <section class="page-section" aria-label="Main content" role="main">
+			<div data-win-control="WinJS.Binding.Template" id="project-itemtemplate"> 
+				<div class="project-list-item">
+					<div class="projimg">
+						<div class="icon"></div>
+					</div>
+					<div class="projinfo">
+						<span class="name win-type-large win-type-ellipsis"></span><br />
+						<span class="id win-type-medium" style="font-size: 10pt;"></span><br />
+						<span class="description win-type-xx-small win-type-ellipsis"></span>
+					</div>
+				</div>
+			</div>
+			<div data-win-control="WinJS.UI.Hub" id="manager-hub">
+				<div data-win-control="WinJS.UI.HubSection"  id="container-projectmgr" data-win-options="{header: ''}">
+					<div id="project-list" data-win-control="WinJS.UI.ListView" data-win-options='{ "tapBehavior": "directSelect", "layout": { "type": WinJS.UI.ListLayout }, "selectionMode": "single" }'></div>
+				</div>
+				<div data-win-control="WinJS.UI.HubSection" id="container-tempprojectmgr" data-win-options="{header: ''}">
+					<div id="project-list" data-win-control="WinJS.UI.ListView" data-win-options='{ "tapBehavior": "directSelect", "layout": { "type": WinJS.UI.ListLayout }, "selectionMode": "single" }'></div>
+				</div>
+				<div data-win-control="WinJS.UI.HubSection" id="container-processingprojectmgr" data-win-options="{header: ''}">
+					<div id="project-list" data-win-control="WinJS.UI.ListView" data-win-options='{ "tapBehavior": "directSelect", "layout": { "type": WinJS.UI.ListLayout }, "selectionMode": "single" }'></div>
+				</div>
+			</div>
+        </section>
+		<iframe id="manager-detailpage"></iframe>
+    </div>
+	<div id="tileset-loadingframe" style="display: none; opacity: 0;" class="loading-shade-shell">
+		<div class="content">
+			<div><progress class="win-ring"></progress></div>
+			<div><span class="text"></span></div>
+		</div>
+	</div>
+	<div id="tileset-tip" class="toasttop">
+		<div class="content"></div>
+		<div class="status"></div>
+	</div>
+</body>
+</html>

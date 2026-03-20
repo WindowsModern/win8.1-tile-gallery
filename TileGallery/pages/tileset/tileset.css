@@ -1,0 +1,451 @@
+﻿
+.tileset.page {
+	width: 100%;
+	height: 100%;
+	position: absolute;
+	top: 0;
+	left: 0;
+}
+
+.tileset .side {
+	position: absolute;
+	width: 300px;
+	height: 100%;
+	left: 0;
+	top: 0;
+	background-color: mediumseagreen;
+	box-sizing: border-box;
+	overflow-y: auto;
+	border-right: 1px solid green;
+}
+.tileset .side .bottom-placeholder {
+	padding-bottom: 24px;
+}
+
+	.tileset .side header[role=banner] {
+		-ms-grid-columns: 0px 59px 1fr;
+		-ms-grid-rows: 1fr;
+		display: -ms-grid;
+	}
+
+		.tileset .side header[role=banner] .win-navigation-backbutton {
+			-ms-grid-column: 2;
+			/* margin-top: 57px; */
+			position: relative;
+			z-index: 1;
+		}
+
+		.tileset .side header[role=banner] .titlearea {
+			-ms-grid-column: 3;
+			/* margin-top: 37px; */
+		}
+
+			.tileset .side header[role=banner] .titlearea .pagetitle {
+				width: calc(100% - 20px);
+			}
+
+.tileset .side header {
+	height: 130px;
+	overflow: hidden;
+	padding: 24px 24px 0 24px;
+	box-sizing: border-box;
+}
+.tileset .side .main {
+	height: calc(100% - 130px);
+	width: 100%;
+	overflow-x: hidden;
+	overflow-y: auto;
+	padding: 0 24px 24px 24px;
+	box-sizing: border-box;
+}
+.tileset .adjust {
+	position: absolute;
+	right: 0px;
+	height: 100%;
+	left: 300px;
+	top: 0;
+	width: calc(100% - 300px);
+}
+
+.setitems dt,
+.setitems dd {
+	display: inline-block;
+	margin: 0;
+	padding: 0;
+	vertical-align: middle;
+	margin-bottom: 10px;
+}
+
+.setitems {
+	width: 100%;
+	max-width: 100%;
+	height: auto;
+	box-sizing: border-box;
+	margin: 0px;
+}
+
+	.setitems dt {
+		width: 100%;
+		max-width: 100%;
+		text-align: left;
+		padding-right: 8px;
+	}
+
+	.setitems dd {
+		width: 100%;
+		max-width: 100%;
+		display: inline-block;
+	}
+
+		.setitems dd * {
+			max-width: 100%;
+		}
+
+.range-control {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+	.range-control button {
+		width: 24px;
+		height: 24px;
+		min-width: 0;
+		min-height: 0;
+		font-family: "Segoe UI Symbol", Symbols, "Segoe MDL2 Assets"; /* 显示图标  */
+		font-size: 10pt;
+		line-height: 1;
+		padding: 0;
+		margin-right: 5px;
+		cursor: pointer;
+	}
+
+	.range-control input[type="range"] {
+		flex: 1;
+		max-width: calc(100% - 100px);
+		padding: 0;
+		margin-top: 3px;
+	}
+
+.range-value {
+	min-width: 32px;
+	text-align: center;
+	display: inline-block;
+	margin-left: 5px;
+	margin-right: 5px;
+	cursor: pointer;
+}
+
+.coordinate {
+    display: inline-block;      /* 让整个 coordinate 一行显示 */
+    vertical-align: middle;
+    white-space: nowrap;        /* 不换行 */
+}
+
+.coordinate input[type="number"] {
+    width: 70px;
+    display: inline-block;
+    margin: 0;
+    padding: 2px 4px;
+    vertical-align: middle;
+    box-sizing: border-box;
+}
+
+.coordinate .sep {
+    display: inline-block;
+    margin: 0 4px;
+    vertical-align: middle;
+}
+
+#pic-list {
+	border: 2px solid white;
+	box-sizing: border-box;
+	min-height: 200px;
+	position: relative;
+	bottom: 0px;
+	margin-top: 5px;
+	transition: all 0.3s cubic-bezier(0.1, 0.9, 0.2, 1);
+}
+#pic-list .win-itembox {
+	background-color: transparent;
+}
+
+.folderpanel {
+	border: 2px solid white;
+	overflow: hidden;
+	width: 100%;
+	height: auto;
+	min-height: 30px;
+	box-sizing: border-box;
+	transition: all 0.5s cubic-bezier(0.1, 0.9, 0.2, 1);
+	position: relative;
+}
+.folderpanel .title {
+	height: 30px;
+	font-size: 11pt;
+	font-weight: bold;
+	padding: 5px;
+	box-sizing: border-box;
+	position: relative;
+	background-color: rgba(98, 98, 98, 0.25);
+}
+.folderpanel .title .text {
+	height: 30px;
+	width: calc(100% - 30px);
+	text-align: left;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	line-height: 21px;
+}
+.folderpanel .title .switch {
+	min-height: 0px;
+	height: 30px;
+	width: 30px;
+	min-width: 30px;
+	left: auto;
+	right: 0px;
+	position: absolute;
+	font-family: "Segoe UI Symbol", Symbols, "Segoe MDL2 Assets";
+	border: none;
+	top: 0px;
+}
+.folderpanel .title .switch::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 0;
+	bottom: 0;
+	line-height: 29px;
+}
+.folderpanel.fold .title .switch::before {
+	content: "";
+}
+.folderpanel.fold {
+	height: 33px !important;
+}
+.folderpanel .content {
+	width: 100%;
+	max-width: 100%;
+	height: calc(100% - 30px);
+	box-sizing: border-box;
+	padding: 5px;
+	overflow-x: hidden;
+	overflow-y: auto;
+	opacity: 1;
+	transition: all 0.5s cubic-bezier(0.1, 0.9, 0.2, 1);
+	margin: 0;
+}
+.folderpanel .content::after {
+	height: 5px;
+	bottom: 0px;
+	width: 100%;
+	position: relative;
+}
+.folderpanel.fold .content {
+	opacity: 0;
+}
+
+#tiletable-commands {
+	margin-top: 3px;
+}
+#tiletable-commands button {
+	margin: 0;
+}
+
+.tileset .image-item {
+    position: relative;
+    width: 100%;
+    height: 60px; /* 可以根据实际需求调高 */
+    box-sizing: border-box;
+    background-color: transparent;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+	transition: all 0.5s cubic-bezier(0.1, 0.9, 0.2, 1);
+}
+.tileset .image-item.noimg .background {
+	display: none;
+}
+.tileset .image-item.noimg .mid {
+	display: none;
+}
+.tileset .image-item .background {
+    position: relative;
+    flex: 1; /* 背景占据上半部分 */
+    width: 100%;
+    overflow: hidden;
+	transition: all 0.5s cubic-bezier(0.1, 0.9, 0.2, 1);
+}
+
+.tileset .image-item .background img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    transform: translate(-50%, -50%);
+	transition: opacity 0.5s cubic-bezier(0.1, 0.9, 0.2, 1);
+	opacity: 0;
+}
+.tileset .image-item .mid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3); /* 半透明遮罩 */
+}
+.tileset .image-item .foreground {
+    position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+    padding: 2px 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: transparent;
+	box-sizing: border-box;
+}
+.tileset .image-item .filename {
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; 
+}
+
+.tileset .image-item .infos {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85em;
+    color: #eee;
+}
+
+.tileset .image-item .scale ,
+.tileset .image-item .offset {
+    flex: 0 1 auto; 
+    overflow: visible;
+    text-overflow: clip;
+}
+
+.detail-imginfo {
+	width: 300px;
+	padding: 0px;
+	max-height: 350px;
+	height: 350px;
+}
+.detail-imginfo .content {
+	width: 100%;
+	max-height: 300px;
+	box-sizing: border-box;
+	padding: 20px 20px 0 20px;
+	word-break: break-all;
+	font-weight: normal;
+}
+.detail-imginfo .ctrls {
+	width: 100%;
+	display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: flex-start;
+    align-items: center;
+	position: absolute;
+	padding: 0 20px 20px;
+	box-sizing: border-box;
+	opacity: 1;
+	transition: all 0.5s cubic-bezier(0.1, 0.9, 0.2, 1);
+}
+.detail-imginfo.preview {
+	max-height: 300px;
+	height: auto;
+}
+.detail-imginfo.preview .content {
+	height: auto;
+}
+.detail-imginfo.preview .ctrls {
+	height: 0px;
+	opacity: 0;
+}
+.detail-imginfo .ctrls button {
+	margin: 0px;
+}
+.detail-imginfo .content .contentcontainer {
+    width: 100%;
+	height: auto;
+	display: block;
+	overflow: hidden;
+	display: flex;
+	align-items: flex-start;
+}
+.detail-imginfo .content .imgcontainer {
+	position: relative;
+	top: 0;
+	left: 0;
+	overflow: hidden;
+}
+.detail-imginfo .content.top .imgcontainer {
+	width: 100%;
+	max-width: 100%;
+	max-height: 140px;
+	margin-bottom: 10px;
+}
+.detail-imginfo .content.left .imgcontainer {
+	height: 100%;
+	max-height: 100%;
+	max-width: 140px;
+	margin-right: 10px;
+	flex: 0 0 110px;
+}
+.detail-imginfo .content.corner .imgcontainer {
+	width: 110px;
+	height: 110px;
+	margin-right: 10px;
+	margin-bottom: 10px;
+	flex: 0 0 110px;
+}
+.detail-imginfo .content .textcontainer {
+	flex: 1;
+	min-width: 0;   /* 关键：解决 IE11 文字溢出 */
+}
+.detail-imginfo .content .imgcontainer img {
+	max-width: 100%;
+	max-height: 100%;
+	object-fit: contain;
+}
+.detail-imginfo .content .filename {
+	font-weight: bold;
+	text-overflow: ellipsis;
+}
+.detail-imginfo .win-command {
+    max-height: 65px;
+    padding: 3px;
+    box-sizing: border-box;
+}
+.detail-imginfo .win-command>.win-label {
+    color: black;
+}
+.detail-imginfo .win-command>.win-commandicon {
+    width: 30px;
+    height: 30px;
+    margin: 0;
+}
+.detail-imginfo .win-command>.win-commandicon>.win-commandimage {
+    font-size: 11pt;
+    line-height: 30px;
+    width: 32px;
+    height: 32px;
+	margin-left: -2.75px;
+}
+
+.win-menu .win-command .menucommandicon {
+	width: 1em;
+	margin-left: 10px;
+	opacity: 1;
+	text-align: left;
+}
+.win-menu .win-command .menucommandicon.noicon {
+	opacity: 0;
+}

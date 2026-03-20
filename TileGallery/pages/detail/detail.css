@@ -1,0 +1,103 @@
+﻿.detailpage,
+.detailpage .win-settingsflyout {
+	background: transparent;
+}
+
+	.detailpage dl.kv {
+		display: table;
+		width: 100%;
+		border-collapse: collapse;
+	}
+
+		.detailpage dl.kv .row {
+			display: table-row;
+		}
+
+		.detailpage dl.kv dt,
+		.detailpage dl.kv dd {
+			display: table-cell;
+			vertical-align: top;
+			padding-bottom: 8px;
+		}
+
+		.detailpage dl.kv dt {
+			white-space: nowrap;
+			padding-right: 15px;
+			color: #666;
+		}
+
+		.detailpage dl.kv dd {
+			width: 100%;
+			border-bottom: 1px solid darkgray;
+		}
+
+	.detailpage iframe {
+		margin: 0;
+		padding: 0;
+	}
+
+	.detailpage dl.edit .display {
+		opacity: 0;
+		display: none;
+	}
+
+	.detailpage dl.edit .edit {
+		opacity: 1;
+		display: block;
+	}
+
+	.detailpage dl .display {
+		opacity: 1;
+		display: block;
+	}
+
+	.detailpage dl .edit {
+		opacity: 0;
+		display: none;
+	}
+
+	.detailpage dl .display.edit {
+		display: block;
+		opacity: 1;
+	}
+
+	.detailpage dl .display,
+	.detailpage dl .edit {
+		transition: all 0.5s cubic-bezier(0.1, 0.9, 0.2, 1);
+	}
+
+		.detailpage dl.edit dd {
+			border: none;
+		}
+
+	.detailpage .pageswitchbar {
+		width: 80%;
+		margin: 5px auto;
+		display: flex;
+		flex-direction: row;
+		flex-wrap: nowrap;
+		align-content: flex-start;
+		justify-content: flex-start;
+		/*align-items: center;*/
+		box-sizing: border-box;
+	}
+
+		.detailpage .pageswitchbar button {
+			min-width: 0;
+			font-size: 14pt;
+			margin: 0px;
+			padding: 0px;
+			width: 32px;
+			height: 32px;
+		}
+
+		.detailpage .pageswitchbar .showpage {
+			flex: 1;
+			padding: 0 5px;
+			box-sizing: border-box;
+			text-align: center;
+		}
+
+	.detailpage .hidewhendisabled:disabled {
+		display: none;
+	}

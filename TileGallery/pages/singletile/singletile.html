@@ -1,0 +1,150 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta charset="utf-8" />
+	<title>singletile</title>
+	<!-- WinJS 引用 -->
+	<link href="//Microsoft.WinJS.2.0/css/ui-dark.css" rel="stylesheet" />
+	<script src="//Microsoft.WinJS.2.0/js/base.js"></script>
+	<script src="//Microsoft.WinJS.2.0/js/ui.js"></script>
+	<link href="singletile.css" rel="stylesheet" />
+	<link href="/css/default.css" rel="stylesheet" />
+	<script src="/js/data.js"></script>
+	<script src="/js/handler.js"></script>
+	<script src="/js/promise.js"></script>
+	<script src="/js/occupy.js"></script>
+	<script src="/js/project.js"></script>
+	<script src="singletile.js"></script>
+</head>
+<body>
+	<div class="singletile">
+		<header class="page-header" aria-label="Header content" role="banner">
+			<button class="back-button win-backbutton" id="button-back"></button>
+			<h1 class="titlearea win-type-ellipsis">
+				<span class="pagetitle" data-win-res="{textContent: '/resources/TileSet.Single.PageTitle'}"></span>
+			</h1>
+		</header>
+		<section class="page-section" aria-label="Main content" role="main">
+			<div id="picture-editpart">
+				<h2 style="margin-bottom: 10px;" data-win-res="{textContent: '/resources/TileSet.GeneralSettings'}"></h2>
+				<dl class="setitems">
+					<dt data-win-res="{textContent: '/resources/TileSet.Item.TileBackground'}"></dt>
+					<dd><input type="text" id="tile-background" /></dd>
+					<dt data-win-res="{textContent: '/resources/TileSet.Item.CycleInterval'}"></dt>
+					<dd>
+						<select id="tile-cycledelay">
+							<option value="15" data-win-res="{textContent: '/resources/TileSet.Item.CycleInterval.15min'}"></option>
+							<option value="30" data-win-res="{textContent: '/resources/TileSet.Item.CycleInterval.30min'}"></option>
+							<option value="45" data-win-res="{textContent: '/resources/TileSet.Item.CycleInterval.45min'}"></option>
+							<option value="60" data-win-res="{textContent: '/resources/TileSet.Item.CycleInterval.60min'}"></option>
+							<option value="90" data-win-res="{textContent: '/resources/TileSet.Item.CycleInterval.90min'}"></option>
+							<option value="120" data-win-res="{textContent: '/resources/TileSet.Item.CycleInterval.120min'}"></option>
+							<option value="240" data-win-res="{textContent: '/resources/TileSet.Item.CycleInterval.240min'}"></option>
+							<option value="360" data-win-res="{textContent: '/resources/TileSet.Item.CycleInterval.360min'}"></option>
+							<option value="720" data-win-res="{textContent: '/resources/TileSet.Item.CycleInterval.720min'}"></option>
+						</select>
+					</dd>
+					<dt data-win-res="{textContent: '/resources/TileSet.Item.ShowDisplayName'}"></dt>
+					<dd><div id="tile-showtilename" data-win-control="WinJS.UI.ToggleSwitch"></div></dd>
+					<dt data-win-res="{textContent: '/resources/TileSet.Item.ForegroundTextColor'}"></dt>
+					<dd><div id="tile-foregroundcolor" data-win-control="WinJS.UI.ToggleSwitch"></div></dd>
+					<dt data-win-res="{textContent: '/resources/TileSet.Item.ShowBadge'}"></dt>
+					<dd><div id="tile-showbadge" data-win-control="WinJS.UI.ToggleSwitch"></div></dd>
+				</dl>
+				<br />
+				<button id="btn-save" data-win-res="{textContent: '/resources/TileSet.Item.SaveProject'}"></button>
+				<hr />
+			</div>
+			<div style="margin-left: 20px; min-width: 300px;">
+				<h3 style="display: flex;">
+					<span data-win-res="{textContent: '/resources/TileSet.ImageList'}"></span>
+					<span style="flex: 1"></span>
+					<span id="pic-currtotal" style="margin-left: auto; text-align: right; font-weight: lighter;">-1/0</span>
+				</h3>
+				<div id="tiletable-commands">
+					<button id="pic-add" class="win-commandicon" data-win-res="{title: '/resources/TileSet.Item.Add'}">
+						<span class="win-commandimage"></span>
+					</button>
+					<button id="pic-copy" class="win-commandicon" data-win-res="{title: '/resources/TileSet.Item.Copy'}">
+						<span class="win-commandimage"></span>
+					</button>
+					<button id="pic-remove" class="win-commandicon" data-win-res="{title: '/resources/TileSet.Item.Remove'}">
+						<span class="win-commandimage"></span>
+					</button>
+					<button id="pic-clear" class="win-commandicon" style="display: none;" disabled data-win-res="{title: '/resources/TileSet.Item.Clear'}">
+						<span class="win-commandimage"></span>
+					</button>
+					<button id="pic-moveup" class="win-commandicon" data-win-res="{title: '/resources/TileSet.Item.MoveUp'}">
+						<span class="win-commandimage"></span>
+					</button>
+					<button id="pic-movedown" class="win-commandicon" data-win-res="{title: '/resources/TileSet.Item.MoveDown'}">
+						<span class="win-commandimage"></span>
+					</button>
+				</div>
+				<div data-win-control="WinJS.Binding.Template" id="pic-itemtemplate">
+					<div class="image-item" data-win-bind="title: path">
+						<div class="background">
+							<img />
+							<div class="mid"></div>
+						</div>
+						<div class="foreground">
+							<div class="filename" data-win-bind="textContent: name"></div>
+							<div class="infos medium">
+								<strong data-win-res="{textContent: '/resources/TileTable.Tile.Medium'}"></strong>
+								<div class="scale" data-win-bind="textContent: mediumTileScaleDisplay"></div>
+								<div class="offset" data-win-bind="textContent: mediumTileOffsetDisplay"></div>
+							</div>
+							<div class="infos wide">
+								<strong data-win-res="{textContent: '/resources/TileTable.Tile.Wide'}"></strong>
+								<div class="scale" data-win-bind="textContent: wideTileScaleDisplay"></div>
+								<div class="offset" data-win-bind="textContent: wideTileOffsetDisplay"></div>
+							</div>
+							<div class="infos large">
+								<strong data-win-res="{textContent: '/resources/TileTable.Tile.Large'}"></strong>
+								<div class="scale" data-win-bind="textContent: largeTileScaleDisplay"></div>
+								<div class="offset" data-win-bind="textContent: largeTileOffsetDisplay"></div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div data-win-control="WinJS.UI.ListView" id="pic-list" data-win-options="{ selectionMode: 'single', tapBehavior: 'directSelect', itemsReorderable: true, layout: { type: WinJS.UI.ListLayout } }"></div>
+			</div>
+			<div id="picture-tilepart" style="margin-left: 20px;">
+				<h2 style="margin-bottom: 10px;" data-win-res="{textContent: '/resources/TileSet.Item.EditRegion'}"></h2>
+				<div>
+					<h4 data-win-res="{textContent: '/resources/TileTable.Tile.Medium'}"></h4>
+					<iframe src="/pages/tiletable/tiletable.html" id="medium-tile" style="opacity: 0;" onload="var tiletable = this.contentWindow.tileTableComponent; tiletable.setCenterDisplay(true); tiletable.changeBackgroundColor('mediumseagreen'); this.style.opacity = 1; tiletable.setShowScroll(false); tiletable.setDisableContextMenu(true);"></iframe>
+				</div>
+				<div>
+					<h4 data-win-res="{textContent: '/resources/TileTable.Tile.Wide'}"></h4>
+					<iframe src="/pages/tiletable/tiletable.html" id="wide-tile" style="opacity: 0;" onload="var tiletable = this.contentWindow.tileTableComponent; tiletable.setCenterDisplay(true); tiletable.changeBackgroundColor('mediumseagreen'); this.style.opacity = 1; tiletable.setShowScroll(false); tiletable.setDisableContextMenu(true); tiletable.setSize(2, 1); tiletable.setTileSize(0, 0, 'wide');"></iframe>
+				</div>
+				<div>
+					<h4 data-win-res="{textContent: '/resources/TileTable.Tile.Large'}"></h4>
+					<iframe src="/pages/tiletable/tiletable.html" id="large-tile" style="opacity: 0;" onload="var tiletable = this.contentWindow.tileTableComponent; tiletable.setCenterDisplay(true); tiletable.changeBackgroundColor('mediumseagreen'); this.style.opacity = 1; tiletable.setShowScroll(false); tiletable.setDisableContextMenu(true); tiletable.setSize(2, 2); tiletable.setTileSize(0, 0, 'large');"></iframe>
+				</div>
+			</div>
+			<div style="height: 100%; min-width: 24px;"></div>
+		</section>
+	</div>
+	<div id="tileset-loadingframe" style="display: none; opacity: 0;" class="loading-shade-shell">
+		<div class="content">
+			<div><progress class="win-ring"></progress></div>
+			<div><span class="text"></span></div>
+		</div>
+	</div>
+	<div id="tileset-imgitemmenu" data-win-control="WinJS.UI.Menu">
+		<button id="tileset-mcmd-addbefore" data-win-control="WinJS.UI.MenuCommand" data-win-res="{textContent: '/resources/TileSet.Item.InsertBefore.WithIcon'}"></button>
+		<button id="tileset-mcmd-addafter" data-win-control="WinJS.UI.MenuCommand" data-win-res="{textContent: '/resources/TileSet.Item.InsertAfter.WithIcon'}"></button>
+		<button id="tileset-mcmd-copy" data-win-control="WinJS.UI.MenuCommand" data-win-res="{textContent: '/resources/TileSet.Item.Copy.WithIcon'}"></button>
+		<button id="tileset-mcmd-remove" data-win-control="WinJS.UI.MenuCommand" data-win-res="{textContent: '/resources/TileSet.Item.Remove.WithIcon'}"></button>
+		<button id="tileset-mcmd-moveup" data-win-control="WinJS.UI.MenuCommand" data-win-res="{textContent: '/resources/TileSet.Item.MoveUp.WithIcon'}"></button>
+		<button id="tileset-mcmd-movedown" data-win-control="WinJS.UI.MenuCommand" data-win-res="{innerHTML: '/resources/TileSet.Item.MoveDown.WithIcon'}"></button>
+	</div>
+	<div id="tileset-tip" class="toasttop">
+		<div class="content"></div>
+		<div class="status"></div>
+	</div>
+</body>
+</html>

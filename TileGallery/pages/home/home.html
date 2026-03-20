@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta charset="utf-8" />
+    <title>homePage</title>
+
+    <!-- WinJS 引用 -->
+    <link href="//Microsoft.WinJS.2.0/css/ui-dark.css" rel="stylesheet" />
+    <script src="//Microsoft.WinJS.2.0/js/base.js"></script>
+    <script src="//Microsoft.WinJS.2.0/js/ui.js"></script>
+
+    <link href="/css/default.css" rel="stylesheet" />
+	<link href="/css/guideitem.css" rel="stylesheet" />
+	<script src="/js/data.js"></script>
+	<script src="/js/handler.js"></script>
+	<script src="/js/promise.js"></script>
+	<script src="/js/project.js"></script>
+	<script src="/js/occupy.js"></script>
+    <link href="/pages/home/home.css" rel="stylesheet" />
+    <script src="/pages/home/home.js"></script>
+</head>
+<body>
+	<style>
+		.itembody {
+			background-color: transparent;
+		}
+		.itembody:active {
+			color: cornflowerblue;
+		}
+		.itembackground {
+			background-color: cornflowerblue;
+		}
+		.itemdescription-color:active {
+			color: cornflowerblue;
+		}
+	</style>
+    <!-- 将加载和显示的内容。 -->
+    <div class="fragment homepage">
+        <header aria-label="Header content" role="banner">
+            <button data-win-control="WinJS.UI.BackButton"></button>
+            <h1 class="titlearea win-type-ellipsis">
+                <span class="pagetitle" data-win-res="{textContent: '/resources/AppTitle'}"></span>
+            </h1>
+        </header>
+        <section class="page-section" aria-label="Main content" role="main">
+            <div id="guide-part">
+				<div class="itembody" style="" tabindex="0" id="home-createnew">
+					<div id="litemicob" class="itembackground">
+						<div id="litemimg" class="itemicon" style="font-size: 28pt;"></div>
+					</div>
+					<div id="litemlabel" class="itemdescription itemdescription-color">
+						<span id="litemtitle" class="itemtitle" data-win-res="{'textContent': '/resources/Home.Guide.Item.CreateProject'}"></span>
+						<span id="litemtext" class="itemtext"  data-win-res="{'textContent': '/resources/Home.Guide.Item.CreateProject.Description'}"></span>
+					</div>
+				</div>
+				<div class="itembody" style="" tabindex="0" id="home-manageprojects">
+					<div id="litemicob" class="itembackground">
+						<div id="litemimg" class="itemicon"></div>
+					</div>
+					<div id="litemlabel" class="itemdescription itemdescription-color">
+						<span id="litemtitle" class="itemtitle" data-win-res="{'textContent': '/resources/Home.Guide.Item.ManageProject'}"></span>
+						<span id="litemtext" class="itemtext" data-win-res="{'textContent': '/resources/Home.Guide.Item.ManageProject.Description'}"></span>
+					</div>
+				</div>
+			</div>
+			<div id="home-projectdisp">
+				<div class="top">
+					<span data-win-res="{textContent: '/resources/Home.Preview.Item.RecentProject'}"></span>
+				</div>
+				<div class="center">
+					<div class="loading">
+						<span style="margin-bottom: 5px;" data-win-res="{textContent: '/resources/Home.Preview.Loading'}"></span><br />
+						<progress style="width: 310px; color: white;"></progress>
+					</div>
+					<iframe src="/pages/tiletable/tiletable.html" id="project-tiledisplay" onload="var tiletable = this.contentWindow.tileTableComponent; tiletable.setCenterDisplay(true); tiletable.changeBackgroundColor('mediumseagreen'); tiletable.setShowOnly(true); tiletable.setHideBorder(true);"></iframe>
+				</div>
+				<div class="bottom">
+					<span></span>
+				</div>
+			</div>
+			<div style="min-width: 120px; height: 100%;"></div>
+        </section>
+    </div>
+</body>
+</html>

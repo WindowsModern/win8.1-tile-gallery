@@ -1,0 +1,36 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta charset="utf-8" />
+	<title>tiletable</title>
+	<!-- WinJS 引用 -->
+	<link href="//Microsoft.WinJS.2.0/css/ui-dark.css" rel="stylesheet" />
+	<script src="//Microsoft.WinJS.2.0/js/base.js"></script>
+	<script src="//Microsoft.WinJS.2.0/js/ui.js"></script>
+	<script src="/js/data.js"></script>
+	<link href="tiletable.css" rel="stylesheet" />
+	<script src="/js/handler.js"></script>
+	<script src="/js/animation.js"></script>
+	<script src="tiletable.js"></script>
+	<style id="shade-custom-background">
+		.tiletable .container .shade {
+			background-color: rgba(0, 0, 0, 0.7);
+		}
+	</style>
+</head>
+<body>
+	<div class="tiletable page">
+		<div class="container" id="tiletable-container">
+			<img id="tiletable-img" style="pointer-events: none;" />
+
+			<div class="shade left"></div>
+			<div class="shade top"></div>
+			<div class="shade right"></div>
+			<div class="shade bottom"></div>
+
+			<div id="tiletable-fore"></div>
+		</div>
+	</div>
+</body>
+</html>

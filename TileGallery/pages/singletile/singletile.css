@@ -1,0 +1,267 @@
+﻿.singletile section {
+	margin: auto 0;
+	padding: 0 24px;
+	box-sizing: border-box;
+}
+
+.singletile .page-header {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: nowrap;
+	align-content: center;
+	justify-content: flex-start;
+	align-items: center;
+	height: 100px;
+	padding: 0 24px;
+	box-sizing: border-box;
+}
+.singletile .page-header .back-button {
+	margin-right: 30px;
+}
+.singletile .page-header .titlearea {
+	font-size: 27pt;
+}
+
+.singletile section.page-section {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: nowrap;
+	align-content: flex-start;
+	justify-content: flex-start;
+	overflow: auto;
+	height: calc(100vh - 100px);
+	padding-bottom: 24px;
+}
+
+	.singletile section.page-section > div {
+		width: auto;
+		height: 100%;
+		box-sizing: border-box;
+	}
+
+		.singletile section.page-section > div:first-child {
+			max-width: 300px;
+		}
+
+#picture-tilepart {
+	display: flex;
+	flex-direction: column;
+	flex-wrap: wrap;
+	align-content: flex-start;
+	justify-content: flex-start;
+}
+
+#medium-tile {
+	height: 150px;
+	width: 150px !important;
+	zoom: 2;
+}
+
+#wide-tile {
+	height: 150px;
+}
+
+#large-tile {
+	height: 300px;
+}
+
+#medium-tile,
+#wide-tile,
+#large-tile {
+	max-width: 600px;
+	max-height: 600px;
+	margin-top: 5px;
+	border: 1px solid rgba(247, 247, 247, 0.50);
+	box-sizing: border-box;
+	transition: all 0.3s cubic-bezier(0.1, 0.9, 0.2, 1);
+	width: 300px;
+}
+
+#picture-tilepart > * {
+	margin-bottom: 10px;
+	margin-right: 10px;
+}
+
+.setitems dt,
+.setitems dd {
+	display: inline-block;
+	margin: 0;
+	padding: 0;
+	vertical-align: middle;
+	margin-bottom: 10px;
+}
+
+.setitems {
+	width: 100%;
+	max-width: 100%;
+	height: auto;
+	box-sizing: border-box;
+	margin: 0px;
+}
+
+	.setitems dt {
+		width: 100%;
+		max-width: 100%;
+		text-align: left;
+		padding-right: 8px;
+	}
+
+	.setitems dd {
+		width: 100%;
+		max-width: 100%;
+		display: inline-block;
+	}
+
+		.setitems dd * {
+			max-width: 100%;
+		}
+
+#pic-list {
+	border: 2px solid white;
+	box-sizing: border-box;
+	min-height: 200px;
+	position: relative;
+	bottom: 0px;
+	margin-top: 5px;
+	transition: all 0.3s cubic-bezier(0.1, 0.9, 0.2, 1);
+}
+
+	#pic-list .win-itembox {
+		background-color: transparent;
+	}
+
+.singletile .image-item {
+	position: relative;
+	width: 100%;
+	height: 100px; /* 可以根据实际需求调高 */
+	box-sizing: border-box;
+	background-color: transparent;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	transition: all 0.5s cubic-bezier(0.1, 0.9, 0.2, 1);
+}
+
+	.singletile .image-item.noimg .background {
+		display: none;
+	}
+
+	.singletile .image-item.noimg .mid {
+		display: none;
+	}
+
+	.singletile .image-item .background {
+		position: relative;
+		flex: 1; /* 背景占据上半部分 */
+		width: 100%;
+		overflow: hidden;
+		transition: all 0.5s cubic-bezier(0.1, 0.9, 0.2, 1);
+	}
+
+		.singletile .image-item .background img {
+			position: absolute;
+			top: 50%;
+			left: 0;
+			max-width: 100%;
+			max-height: 100%;
+			object-fit: contain;
+			transform: translateY(-50%);
+			transition: opacity 0.5s cubic-bezier(0.1, 0.9, 0.2, 1);
+			opacity: 0;
+		}
+
+	.singletile .image-item .mid {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background: linear-gradient(to right, rgba(60, 179, 113, 0) 0%, rgba(60, 179, 113, 1) 50%, mediumseagreen 100%);
+	}
+
+	.singletile .image-item .foreground {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		padding: 2px 5px;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		background: transparent;
+		box-sizing: border-box;
+		padding-left: 20%;
+	}
+
+	.singletile .image-item.noimg .foreground {
+		padding-left: 5px;
+	}
+
+	.singletile .image-item .filename {
+		font-weight: bold;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.singletile .image-item .infos {
+		display: flex;
+		justify-content: space-between;
+		font-size: 0.85em;
+		color: #eee;
+	}
+	/*.singletile .image-item .scale,
+.singletile .image-item .offset {
+    flex: 1;
+}*/
+	.singletile .image-item .infos {
+		display: flex;
+		align-items: center;
+		font-size: 0.85em;
+		color: #eee;
+		gap: 8px;
+		font-variant-numeric: tabular-nums;
+	}
+
+		.singletile .image-item .infos strong {
+			flex: 0 0 auto;
+			white-space: nowrap;
+		}
+
+	.singletile .image-item .scale {
+		flex: 0 0 auto;
+		white-space: nowrap;
+	}
+
+	.singletile .image-item .offset {
+		flex: 1 1 auto;
+		min-width: 0;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.singletile .image-item.noimg .infos {
+		flex-wrap: wrap;
+	}
+
+		.singletile .image-item.noimg .infos > * {
+			white-space: normal;
+		}
+
+	.singletile .image-item.noimg strong,
+	.singletile .image-item.noimg .scale,
+	.singletile .image-item.noimg .offset {
+		flex: 0 1 auto;
+		overflow: visible;
+		text-overflow: clip;
+	}
+
+.singletile #tiletable-commands button {
+	margin: 0;
+}
+
+.singletile #tiletable-commands {
+	margin: 10px 0;
+}

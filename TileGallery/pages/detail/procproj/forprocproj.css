@@ -1,0 +1,10 @@
+﻿.detailpage.projectpage #preview-container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-content: flex-start;
+	width: 100%; 
+	overflow: auto; 
+	height: auto;
+}

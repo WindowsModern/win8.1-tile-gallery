@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8" />
+	<title></title>
+	<link href="//Microsoft.WinJS.2.0/css/ui-dark.css" rel="stylesheet" />
+	<script src="//Microsoft.WinJS.2.0/js/base.js"></script>
+	<script src="//Microsoft.WinJS.2.0/js/ui.js"></script>
+	<link href="fortempproject.css" rel="stylesheet" />
+	<link href="/css/default.css" rel="stylesheet" />
+	<script src="/js/data.js"></script>
+	<script src="/js/handler.js"></script>
+	<script src="/js/color.js"></script>
+	<script src="/js/project.js"></script>
+	<script src="/js/promise.js"></script>
+	<link href="/pages/detail/detail.css" rel="stylesheet" />
+	<script src="/pages/detail/detail.js"></script>
+	<script src="fortempproject.js"></script>
+</head>
+<body class="detailpage projectpage">
+	<div id="detail-project"
+		 data-win-control="WinJS.UI.SettingsFlyout"
+		 data-win-options="{settingsCommandId:'detail', width:'wide', lightDismiss: false}"
+		 class="win-settingsflyout">
+		<div class="win-header win-ui-dark" style="background-color: darkseagreen;">
+			<button class="win-backbutton back-button" type="button" onclick="DetailPageRegister.hide();"></button>
+			<div class="win-label" data-win-res="{textContent: '/resources/Manager.Detail.TempProject.Title'}"></div>
+		</div>
+		<div class="win-content" style="overflow-x: hidden; overflow-y: auto;">
+			<div class="win-settings-section" style="box-sizing: border-box;">
+				<dl class="kv" id="detail-projectinfo">
+					<div class="row">
+						<dt data-win-res="{textContent:'/resources/Manager.Detail.Item.ID'}"></dt>
+						<dd>
+							<span id="detail-id" class="display edit"></span>
+						</dd>
+					</div>
+					<div class="row">
+						<dt data-win-res="{textContent:'/resources/Manager.Detail.Item.Type'}"></dt>
+						<dd>
+							<span id="detail-type" class="display edit"></span>
+						</dd>
+					</div>
+					<div class="row">
+						<dt data-win-res="{textContent:'/resources/Manager.Detail.Item.Action'}"></dt>
+						<dd>
+							<span id="detail-action" class="display edit"></span>
+						</dd>
+					</div>
+					<div class="row">
+						<dt data-win-res="{textContent:'/resources/Manager.Detail.Item.AffectProject'}"></dt>
+						<dd>
+							<span id="detail-action-editproj" class="display edit"></span>
+						</dd>
+					</div>
+				</dl>
+				<div style="display: flex; flex-direction: row; justify-content: flex-end;">
+					<button id="detail-editproject" class="hidewhendisabled" data-win-res="{textContent:'Manager.Detail.Item.ContinueEdit'}"></button>
+					<button id="detail-delproject" class="hidewhendisabled" data-win-res="{textContent:'Manager.Detail.Item.DeleteTempProject'}"></button>
+				</div>
+				<h3 data-win-res="{textContent:'/resources/Manager.Detail.Item.Preview'}"></h3>
+				<div class="pageswitchbar" id="detail-previewchange">
+					<button class="back win-commandicon"></button>
+					<span class="showpage">0/0</span>
+					<button class="forward win-commandicon"></button>
+				</div>
+				<div id="preview-container">
+					<div style="pointer-events: none;">
+						<iframe loading="lazy" id="detail-preview"></iframe>
+					</div>
+				</div>
+				<div style="pointer-events: none; display: flex; flex-direction: column;align-content: center;justify-content: flex-start;align-items: center;">
+					<div style="overflow: auto; height: auto; margin-top: 8px;">
+						<iframe loading="lazy" id="detail-preview-wide"></iframe>
+					</div>
+					<div style="overflow: auto; height: auto; margin-top: 8px;">
+						<iframe loading="lazy" id="detail-preview-large"></iframe>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>
