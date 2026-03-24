@@ -566,10 +566,12 @@
 					}
 				}
 				//return retPromise.then(function () { return WinJS.Promise.delay(1000); });
-				return retPromise
+				return retPromise.then(function () { return Promise.delay(50); });
 			}, startX, startY);
 		}).then(function () {
 			try { imginst.close(); } catch (e) { }
+			return Promise.delay(50);
+		}).then(function () {
 			return retDatas;
 		});
 	}
@@ -759,6 +761,8 @@
 			}).then(function (url) {
 				try { subimg.close(); } catch (e) { }
 				return { name: name, url: url };
+			}).then(function (retdata) {
+				return Promise.delay(50).then(function () { return retdata; });
 			});
 		}
 		function safeCallback(cb) {
@@ -786,7 +790,7 @@
 			}, startIndex || 0);
 		}).then(function () {
 			try { imginst.close(); } catch (e) { }
-			return retDatas;
+			return Promise.delay(50).then(function () { return retDatas; });
 		});
 	}
 	WinJS.UI.Pages.define("/pages/progresspage/progress.html", {
@@ -837,7 +841,7 @@
 			ExecutionLock.Foreground.acquire(5000).then(function () {
 				renewPromise = Promise.interval(function () {
 					return ExecutionLock.Foreground.renew(5000);
-				}, 5000);
+				}, 3000);
 				return Promise.join([
 					new Promise(function (c) {
 						tileback.onload = function () {

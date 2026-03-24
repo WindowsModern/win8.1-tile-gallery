@@ -1117,6 +1117,10 @@
 									for (var i = 0; i < datasrc.length; i++) {
 										var item = datasrc.getAt(i);
 										if (item.offset == null || item.scale <= 0) {
+											try {
+												piclist.winControl.selection.set(i);
+												piclist.winControl.ensureVisible(i);
+											} catch (e) {}
 											if (e) e(new Error(res.getString("TileSet.Error.ItemCheckedFailed").value));
 											return;
 										}
@@ -1313,6 +1317,9 @@
                     datasrc = new WinJS.Binding.List(jsonObj.imageList);
                     piclist.winControl.itemDataSource = datasrc.dataSource;
                     piclist.winControl.selection.set(jsonObj.currentIndex);
+                	try {
+                		piclist.winControl.ensureVisible(jsonObj.currentIndex);
+                	} catch (e) { }
                     elderRowCount = jsonObj.elder.row;
                     elderColumnCount = jsonObj.elder.column;
                 	elderTilesSize = jsonObj.elder.tilessize;

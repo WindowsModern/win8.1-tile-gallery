@@ -964,6 +964,10 @@
 										for (var j = 0; j < keys.length; j++) {
 											var key = keys[j];
 											if (item.datas[key].scale == 0 || !item.datas[key].offset) {
+												try {
+													picListView.selection.set(i);
+													picListView.ensureVisible(i);
+												} catch (e) { }
 												if (e) e(new Error(res.getString("TileSet.Error.ItemCheckedFailed").value));
 												return;
 											}
@@ -1119,6 +1123,9 @@
     				dataSrc = new WinJS.Binding.List(jsonObj.imageList);
     				picListView.itemDataSource = dataSrc.dataSource;
     				picListView.selection.set(jsonObj.currentIndex);
+    				try {
+    					picListView.ensureVisible (jsonObj.currentIndex);
+    				} catch (e) { }
     			}
 
     			var loadPromise = [];

@@ -182,7 +182,7 @@
 		// 计算毫秒差并转换为分钟
 		return (ms1 - ms2) / (1000 * 60);
 	}
-	ExecutionLock.Background.acquire(300000).then(function () {
+	ExecutionLock.Background.acquire(30000).then(function () {
 		return tpmgr.read();
 	}).then(function (dict) {
 		tileChangeRecord = dict || {};
