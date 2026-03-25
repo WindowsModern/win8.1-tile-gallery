@@ -12,16 +12,22 @@
         		var localSettings = Windows.Storage.ApplicationData.current.localSettings;
         		var itemPreviewImageE = document.getElementById("global-previewimage");
         		var itemCenterDispE = document.getElementById("global-centerdisp");
+        		var itemSwitchBottomE = document.getElementById("global-switchbottom");
         		var itemPI = itemPreviewImageE.winControl;
         		var itemCD = itemCenterDispE.winControl;
+        		var itemSwB = itemSwitchBottomE.winControl;
         		itemPI.checked = localSettings.values["previewImage"] || false;
         		itemCD.checked = localSettings.values["centerDisplay"] || false;
+        		itemSwB.checked = localSettings.values["enableTileTranslateFromBottom"] || false;
         		itemPI.onchange = function () {
         			localSettings.values["previewImage"] = itemPI.checked;
         		};
         		itemCD.onchange = function () {
         			localSettings.values["centerDisplay"] = itemCD.checked;
         		};
+        		itemSwB.onchange = function () {
+        			localSettings.values["enableTileTranslateFromBottom"] = itemSwB.checked;
+        		}
         	});
         },
 

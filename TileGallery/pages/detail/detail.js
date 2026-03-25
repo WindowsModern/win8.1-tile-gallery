@@ -5,7 +5,9 @@
 			global.detailPage = pageClass;
 		},
 		hide: function () {
-			parent.closeDetailPage();
+			try {
+				parent.closeDetailPage();
+			} catch (e) { }
 		}
 	};
 })(this);

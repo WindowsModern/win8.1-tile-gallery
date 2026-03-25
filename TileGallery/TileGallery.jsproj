@@ -210,6 +210,9 @@
     <Content Include="pages\progresspage\progress.css" />
     <Content Include="pages\progresspage\progress.html" />
     <Content Include="pages\progresspage\progress.js" />
+    <Content Include="pages\settings\about\about.css" />
+    <Content Include="pages\settings\about\about.html" />
+    <Content Include="pages\settings\about\about.js" />
     <Content Include="pages\settings\global\global.css" />
     <Content Include="pages\settings\global\global.html" />
     <Content Include="pages\settings\global\global.js" />

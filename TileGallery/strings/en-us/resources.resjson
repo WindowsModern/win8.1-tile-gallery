@@ -178,5 +178,14 @@
 	"Settings.Item.PreviewImage": "Preview image in image list item",
 	"Settings.Item.PreviewImage.Description": "Not recommended as this will load all images in the list, consuming significant memory.",
 	"Settings.Item.CenterDisplay": "Center display",
-	"Settings.Item.CenterDisplay.Description": "Only applicable for multiple tile set items."
+	"Settings.Item.CenterDisplay.Description": "Only applicable for multiple tile set items.",
+	"Settings.Item.SwitchFromBottom": "Slide in from the bottom",
+	"Settings.Item.SwitchFromBottom.Description": "In the application demo, the tile slides in from the bottom when switching images; otherwise, a gradient animation is used. Enabling this option is not recommended.",
+	"Settings.About.Title": "About",
+	"Settings.Item.Version": "Version: {0}",
+	"Settings.Item.HomePage": "Item Homepage",
+	"Settings.Item.Releases": "Releases",
+	"Settings.Item.CheckUpdate": "Check for updates",
+	"Settings.Item.CheckUpdate.ResultSuccess": "Currently latest version: {0}\nReleased on: {1}\n<a href={2}>Details Page</a>",
+	"Settings.Item.CheckUpdate.ResultError": "Status: {0}, Response Data: {1}"
 }

@@ -470,6 +470,7 @@
 								var dd = dds[i];
 								var display = dd.querySelector(".display");
 								var editor = dd.querySelector(".edit");
+								if (!editor) continue;
 								switch (editor.tagName.trim().toLowerCase()) {
 									case "input":
 									case "textarea":
@@ -488,6 +489,7 @@
 									var dd = dds[i];
 									var display = dd.querySelector(".display");
 									var editor = dd.querySelector(".edit");
+									if (!editor) continue;
 									switch (editor.tagName.trim().toLowerCase()) {
 										case "input":
 										case "textarea":

@@ -81,6 +81,10 @@
     		"global": {
     			title: WinJS.Resources.getString("Settings.Global.Title").value,
     			href: "/pages/settings/global/global.html"
+    		},
+    		"about": {
+    			title: WinJS.Resources.getString("Settings.About.Title").value,
+    			href: "/pages/settings/about/about.html"
     		}
     	};
     	WinJS.UI.SettingsFlyout.populateSettings(e);

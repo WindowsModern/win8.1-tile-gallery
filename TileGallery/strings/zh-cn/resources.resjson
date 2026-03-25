@@ -180,5 +180,14 @@
 	"Settings.Item.PreviewImage": "在图片列表表项中预览图片",
 	"Settings.Item.PreviewImage.Description": "不建议开启此项，因为会加载列表中的所有图片，耗费内存。",
 	"Settings.Item.CenterDisplay": "居中显示",
-	"Settings.Item.CenterDisplay.Description": "仅用于多磁贴图集项目。"
+	"Settings.Item.CenterDisplay.Description": "仅用于多磁贴图集项目。",
+	"Settings.Item.SwitchFromBottom": "底部滑入",
+	"Settings.Item.SwitchFromBottom.Description": "应用中演示用磁贴当切换图片时从底部滑入，否则使用渐变动画。不建议启用此项。",
+	"Settings.About.Title": "关于",
+	"Settings.Item.Version": "版本: {0}",
+	"Settings.Item.HomePage": "项目主页",
+	"Settings.Item.Releases": "发行",
+	"Settings.Item.CheckUpdate": "检查更新",
+	"Settings.Item.CheckUpdate.ResultSuccess": "目前最新版本：{0}\n发行于：{1}\n<a href={2}>详情页</a>",
+	"Settings.Item.CheckUpdate.ResultError": "状态：{0}，响应数据：{1}"
 }

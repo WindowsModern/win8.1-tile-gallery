@@ -163,7 +163,7 @@
 		 * @private
 		 */
 		_showOnly: false,
-		enableTileTranslateFromBottom: false,
+		enableTileTranslateFromBottom: Windows.Storage.ApplicationData.current.localSettings.values["enableTileTranslateFromBottom"] || false,
 		/**
 		 * 设置磁贴表的行列数。
 		 * @param {number} col - 列数
@@ -361,37 +361,45 @@
 			var elderBackImg = "";
 			node.ext = {
 				changeBackgroundImageUrl: function (url) {
-					if (changeTimer) clearTimeout(changeTimer);
-					changeTimer = null;
-					newBackImg = "url('{0}')".replace("{0}", url);
-					if (!url || !url.length) newBackImg = "";
-					elderBackImg = node.style.backgroundImage;
-					changer.style.transition = "none";
-					if (!self.enableTileTranslateFromBottom)
-						changer.style.opacity = 0;
-					else changer.style.opacity = 1;
-					setTimeout(function () {
-						changer.style.display = "";
-						changer.style.backgroundImage = newBackImg;
-						changer.style.transition = "";
-						changer.style.opacity = 1;
-						changeTimer = setTimeout(function () {
-							node.style.backgroundImage = newBackImg;
-							changer.style.transition = "none";
+					try {
+						if (changeTimer) clearTimeout(changeTimer);
+						changeTimer = null;
+						newBackImg = "url('{0}')".replace("{0}", url);
+						if (!url || !url.length) newBackImg = "";
+						elderBackImg = node.style.backgroundImage;
+						changer.style.transition = "none";
+						if (!self.enableTileTranslateFromBottom)
 							changer.style.opacity = 0;
-							changer.style.display = "none";
-							setTimeout(function () {
-								changer.style.transition = "";;
-							}, 0);
-						}, 500);
-					}, 0);
-					if (self.enableTileTranslateFromBottom) {
-						Animation.runAsync(
-							changer,
-							"slideFromBottom",
-							500
-						);
-					} 
+						else changer.style.opacity = 1;
+						setTimeout(function () {
+							changer.style.display = "";
+							changer.style.backgroundImage = newBackImg;
+							changer.style.transition = "";
+							changer.style.opacity = 1;
+							changeTimer = setTimeout(function () {
+								try {
+									node.style.backgroundImage = newBackImg;
+									changer.style.transition = "none";
+									changer.style.opacity = 0;
+									changer.style.display = "none";
+									setTimeout(function () {
+										try { changer.style.transition = ""; } catch (e) { }
+									}, 0);
+								} catch (e) { }
+							}, 500);
+						}, 0);
+						if (self.enableTileTranslateFromBottom) {
+							Animation.runAsync(
+								changer,
+								"slideFromBottom",
+								500
+							);
+						} 
+					} catch (e) {
+						try {
+							changer.style.backgroundImage = newBackImg;
+						} catch (e) {}
+					}
 				}
 			};
 			//node.style.backgroundImage = "url('ms-appx:///images/blank.png')";
@@ -868,49 +876,51 @@
 		 * 刷新图片显示位置（自动调整以适应容器）。
 		 */
 		refreshImage: function () {
-			var ei = document.getElementById("tiletable-img");
-			if (!ei || !ei.naturalWidth || !ei.naturalHeight) {
-				ei.style.display = "none";
-				return;
-			}
-			else ei.style.display = "";
-			var oriW = ei.naturalWidth;
-			var oriH = ei.naturalHeight;
-			var foreW = currentSize.column * TILE_MEDIUM + (currentSize.column - 1) * TILE_GAP;
-			var foreH = currentSize.row * TILE_MEDIUM + (currentSize.row - 1) * TILE_GAP;
-			var container = document.querySelector(".tiletable.page .container");
-			var fore = document.getElementById("tiletable-fore");
-			var curScale = parseFloat(ei.dataset.scale) || 1;
-			var curW = oriW * curScale;
-			var curH = oriH * curScale;
-			var minScale = Math.max(foreW / oriW, foreH / oriH);
-			if (curW < foreW || curH < foreH || curScale < minScale) {
-				curScale = minScale;
-				this.setImageScale(minScale);
-				curW = oriW * curScale;
-				curH = oriH * curScale;
-			}
-			var offsetX = parseFloat(ei.dataset.x) || 0;
-			var offsetY = parseFloat(ei.dataset.y) || 0;
-			var extraLeft = -offsetX;             // 左边空位
-			var extraTop = -offsetY;              // 上边空位
-			var extraRight = foreW - (offsetX + curW);  // 右边空位
-			var extraBottom = foreH - (offsetY + curH); // 下边空位
-			if (extraLeft > 0 && extraRight > 0) {
-				offsetX -= extraLeft;
-			} else if (extraLeft > 0) {
-				offsetX -= extraLeft;
-			} else if (extraRight > 0) {
-				offsetX += extraRight;
-			}
-			if (extraTop > 0 && extraBottom > 0) {
-				offsetY -= extraTop;
-			} else if (extraTop > 0) {
-				offsetY -= extraTop;
-			} else if (extraBottom > 0) {
-				offsetY += extraBottom;
-			}
-			this.setImageOffset(offsetX, offsetY);
+			try {
+				var ei = document.getElementById("tiletable-img");
+				if (!ei || !ei.naturalWidth || !ei.naturalHeight) {
+					ei.style.display = "none";
+					return;
+				}
+				else ei.style.display = "";
+				var oriW = ei.naturalWidth;
+				var oriH = ei.naturalHeight;
+				var foreW = currentSize.column * TILE_MEDIUM + (currentSize.column - 1) * TILE_GAP;
+				var foreH = currentSize.row * TILE_MEDIUM + (currentSize.row - 1) * TILE_GAP;
+				var container = document.querySelector(".tiletable.page .container");
+				var fore = document.getElementById("tiletable-fore");
+				var curScale = parseFloat(ei.dataset.scale) || 1;
+				var curW = oriW * curScale;
+				var curH = oriH * curScale;
+				var minScale = Math.max(foreW / oriW, foreH / oriH);
+				if (curW < foreW || curH < foreH || curScale < minScale) {
+					curScale = minScale;
+					this.setImageScale(minScale);
+					curW = oriW * curScale;
+					curH = oriH * curScale;
+				}
+				var offsetX = parseFloat(ei.dataset.x) || 0;
+				var offsetY = parseFloat(ei.dataset.y) || 0;
+				var extraLeft = -offsetX;             // 左边空位
+				var extraTop = -offsetY;              // 上边空位
+				var extraRight = foreW - (offsetX + curW);  // 右边空位
+				var extraBottom = foreH - (offsetY + curH); // 下边空位
+				if (extraLeft > 0 && extraRight > 0) {
+					offsetX -= extraLeft;
+				} else if (extraLeft > 0) {
+					offsetX -= extraLeft;
+				} else if (extraRight > 0) {
+					offsetX += extraRight;
+				}
+				if (extraTop > 0 && extraBottom > 0) {
+					offsetY -= extraTop;
+				} else if (extraTop > 0) {
+					offsetY -= extraTop;
+				} else if (extraBottom > 0) {
+					offsetY += extraBottom;
+				}
+				this.setImageOffset(offsetX, offsetY);
+			} catch (e) { }
 		},
 		/**
 		 * 刷新所有磁贴的背景图片。
@@ -920,49 +930,65 @@
 			var fore = document.getElementById("tiletable-fore");
 			var tiles = fore.querySelectorAll(".tile");
 			var self = this;
+			var img = new Image();
+			var dispose = function () {
+				try {
+					img.removeNode (true);
+					img = null;
+				} catch (e) {}
+			};
 			//if (!this.tileImages || this.tileImages.length == 0) return new WinJS.Promise(function (c) { if (c) c(); });
 			return new WinJS.Promise(function (comp) {
-				var img = new Image();
-				img.onload = function (e) {
-					for (var i = 0; i < tiles.length; i++) {
-						//tiles[i].style.backgroundImage = "";
-						tiles[i].ext.changeBackgroundImageUrl("");
-					}
-					comp();
-				};
-				img.onerror = function (e) {
-					try {
-						var row = currentSize.row;
-						var col = currentSize.column;
-						var delay = 1000 / (row * col);
-						if (isNaN(delay) || delay < 5) delay = 5;
-						if (delay > 100) delay = 100;
-						var cnt = 0;
-						for (var i = 0; i < row; i++) {
-							for (var j = 0; j < col; j++) {
-								var node = tiles[i * col + j];
-								node.setAttribute("position", JSON.stringify({ x: j, y: i }));
-								var sz = self.tileDatas[i][j];
-								var iu = self.tileImages[i][j][sz];
-								try {
-									iu = iu.url;
-								} catch (e) { }
-								if (!iu) iu = self.tileImages[i][j][sz];
-								var uistr = "";
-								if ((iu || "").length > 0) {
-									uistr = "url('" + + "')";
-								}
-								//node.style.backgroundImage = uistr;
-								setTimeout(function (node, iu) {
-									node.ext.changeBackgroundImageUrl(iu);
-								}, cnt * delay, node, iu);
-								cnt++;
-							}
+				try {
+					img.onload = function (e) {
+						for (var i = 0; i < tiles.length; i++) {
+							//tiles[i].style.backgroundImage = "";
+							tiles[i].ext.changeBackgroundImageUrl("");
 						}
-					} catch (e) {}
-					comp();
-				};
-				img.src = self.srcImage
+						try {
+							dispose();
+							comp();
+						} catch (e) { comp(); }
+					};
+					img.onerror = function (e) {
+						try {
+							var row = currentSize.row;
+							var col = currentSize.column;
+							var delay = 1000 / (row * col);
+							if (isNaN(delay) || delay < 5) delay = 5;
+							if (delay > 100) delay = 100;
+							var cnt = 0;
+							for (var i = 0; i < row; i++) {
+								for (var j = 0; j < col; j++) {
+									var node = tiles[i * col + j];
+									node.setAttribute("position", JSON.stringify({ x: j, y: i }));
+									var sz = self.tileDatas[i][j];
+									var iu = self.tileImages[i][j][sz];
+									try {
+										iu = iu.url;
+									} catch (e) { }
+									if (!iu) iu = self.tileImages[i][j][sz];
+									var uistr = "";
+									if ((iu || "").length > 0) {
+										uistr = "url('" + + "')";
+									}
+									//node.style.backgroundImage = uistr;
+									setTimeout(function (node, iu) {
+										node.ext.changeBackgroundImageUrl(iu);
+									}, cnt * delay, node, iu);
+									cnt++;
+								}
+							}
+						} catch (e) { }
+						try {
+							dispose();
+							comp();
+						} catch (e) { comp(); }
+					};
+					img.src = self.srcImage
+				} catch (e) { comp(); }
+			}, function () {
+				dispose();
 			});
 		},
 		/**
