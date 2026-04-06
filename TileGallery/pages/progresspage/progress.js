@@ -749,20 +749,72 @@
 		function processAndSaveImage(image, pos, size) {
 			/**@type {ImageContext}*/var subimg = null;
 			/**@type {string}*/var name = "";
-			pos.x = parseInt(pos.x); pos.y = parseInt(pos.y);
-			size.width = parseInt(size.width); size.height = parseInt(size.height);
-			return ImageUtils.crop(image, pos.x, pos.y, size.width, size.height).then(function (cellimg) {
+
+			pos.x = parseInt(pos.x);
+			pos.y = parseInt(pos.y);
+			size.width = parseInt(size.width);
+			size.height = parseInt(size.height);
+
+			var tempImg = null;
+
+			var MAX_SAFE = TILEWIDTH.LARGE.D180;
+
+			function ensureSafeImage(img) {
+				if (size.width <= MAX_SAFE && size.height <= MAX_SAFE) {
+					return Promise.as(img);
+				}
+
+				var ratio = Math.max(size.width / MAX_SAFE, size.height / MAX_SAFE);
+
+				var newW = img.width / ratio;
+				var newH = img.height / ratio;
+
+				return ImageUtils.scale(img, newW, newH).then(function (scaled) {
+
+					pos.x = pos.x / ratio;
+					pos.y = pos.y / ratio;
+					size.width = size.width / ratio;
+					size.height = size.height / ratio;
+					tempImg = scaled;
+					return scaled;
+				});
+			}
+
+			return ensureSafeImage(image).then(function (safeImg) {
+
+				return ImageUtils.crop(safeImg, pos.x, pos.y, size.width, size.height);
+
+			}).then(function (cellimg) {
+
 				subimg = cellimg;
 				return ImageUtils.computeHash(cellimg);
+
 			}).then(function (hash) {
-				var filename = hash + "_{0}x{1}.png".replace("{0}", size.width).replace("{1}", size.height);
+
+				var filename = hash + "_{0}x{1}.png"
+					.replace("{0}", size.width)
+					.replace("{1}", size.height);
+
 				name = filename;
+
 				return ImageUtils.saveAsForTile(subimg, storeFolder, filename, ImageUtils.encoder.png);
+
 			}).then(function (url) {
+
 				try { subimg.close(); } catch (e) { }
+
 				return { name: name, url: url };
+
 			}).then(function (retdata) {
+
 				return Promise.delay(50).then(function () { return retdata; });
+
+			}).then(function (ret) {
+				try { if (tempImg) tempImg.close(); } catch (e) { }
+				return ret;
+			}, function (err) {
+				try { if (tempImg) tempImg.close(); } catch (e) { }
+				Promise.wrapError(err);
 			});
 		}
 		function safeCallback(cb) {
